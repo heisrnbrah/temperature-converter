@@ -1,2 +1,20 @@
-# temperature-converter
-A responsive temperature converter built using HTML, CSS, and JavaScript that converts between Celsius, Fahrenheit, and Kelvin.
+# Temperature Converter
+
+A simple and responsive temperature conversion web application built using HTML, CSS, and JavaScript.
+
+## Features
+
+- Convert Celsius, Fahrenheit, and Kelvin
+- Simple user interface
+- Responsive design for mobile devices
+- Instant conversion results
+
+## Technologies Used
+
+- HTML
+- CSS
+- JavaScript
+
+## Live Demo
+
+(Add your Netlify link here)
