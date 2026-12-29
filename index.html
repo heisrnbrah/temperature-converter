@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Defines character encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Makes website responsive on mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Browser tab name -->
+    <title>Temperature Converter</title>
+
+
+    <!-- Connecting external CSS file -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- Main container box -->
+    <div class="container">
+
+
+        <!-- Main heading of the page -->
+        <h1>Temperature Converter</h1>
+
+
+
+        <!-- Section for taking temperature input -->
+        <div class="input-section">
+
+
+            <!-- Label describes the input box -->
+            <label>Enter Temperature</label>
+
+
+            <!--
+                Input field
+
+                type="number"
+                = only numbers accepted
+
+                id="temperature"
+                = unique name used by JavaScript to find this element
+            -->
+
+            <input 
+            type="number" 
+            id="temperature" 
+            placeholder="Enter value">
+
+
+        </div>
+
+
+
+
+        <!-- Dropdown section -->
+        <div class="select-section">
+
+
+
+            <div>
+
+                <label>From</label>
+
+
+                <!--
+                    Select creates dropdown menu
+
+                    id="fromUnit"
+                    JavaScript uses this to know selected unit
+                -->
+
+                <select id="fromUnit">
+
+
+                    <!-- Individual dropdown options -->
+                    <option value="celsius">
+                        Celsius
+                    </option>
+
+
+                    <option value="fahrenheit">
+                        Fahrenheit
+                    </option>
+
+
+                    <option value="kelvin">
+                        Kelvin
+                    </option>
+
+
+                </select>
+
+
+            </div>
+
+
+
+
+
+            <div>
+
+
+                <label>To</label>
+
+
+                <!-- Second dropdown -->
+
+                <select id="toUnit">
+
+
+                    <option value="celsius">
+                        Celsius
+                    </option>
+
+
+                    <option value="fahrenheit">
+                        Fahrenheit
+                    </option>
+
+
+                    <option value="kelvin">
+                        Kelvin
+                    </option>
+
+
+                </select>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <!--
+            Button
+
+            onclick means:
+            when user clicks,
+            run convertTemperature function from JavaScript
+        -->
+
+        <button onclick="convertTemperature()">
+
+            Convert
+
+        </button>
+
+
+
+
+
+        <div class="result">
+
+
+            <h2>
+                Result
+            </h2>
+
+
+
+            <!--
+                JavaScript will replace this value
+            -->
+
+            <p id="result">
+                --
+            </p>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+    <!-- Connecting JavaScript file -->
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
