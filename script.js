@@ -1,18 +1,4 @@
-// Function runs when Convert button is clicked
-
 function convertTemperature(){
-
-
-
-    /*
-        Finding input box using id
-
-        getElementById()
-        = searches an HTML element
-
-        .value
-        = gets the value typed by user
-    */
 
 
     let temperature = Number(
@@ -20,42 +6,19 @@ function convertTemperature(){
     );
 
 
+    let fromUnit = document.getElementById("fromUnit").value;
 
-    // Getting selected starting unit
+    let toUnit = document.getElementById("toUnit").value;
 
-    let fromUnit =
-    document.getElementById("fromUnit").value;
-
-
-
-    // Getting selected ending unit
-
-    let toUnit =
-    document.getElementById("toUnit").value;
-
-
-
-    // Variable to store final answer
 
     let result;
 
 
 
-
-    /*
-        Checking if user entered a number
-
-        isNaN()
-        means:
-        Is this NOT a number?
-    */
-
     if(isNaN(temperature)){
-
 
         document.getElementById("result").innerHTML =
         "Please enter a value";
-
 
         return;
 
@@ -63,138 +26,95 @@ function convertTemperature(){
 
 
 
-
-
-    // If both units are same, no conversion needed
-
     if(fromUnit === toUnit){
-
 
         result = temperature;
 
-
     }
 
 
 
+    // Celsius conversions
 
-
-    // Celsius to Fahrenheit
-
-    else if(
-        fromUnit === "celsius" &&
-        toUnit === "fahrenheit"
-    ){
-
+    else if(fromUnit === "celsius" && toUnit === "fahrenheit"){
 
         result = (temperature * 9/5) + 32;
 
-
     }
 
 
-
-
-
-    // Celsius to Kelvin
-
-    else if(
-        fromUnit === "celsius" &&
-        toUnit === "kelvin"
-    ){
-
+    else if(fromUnit === "celsius" && toUnit === "kelvin"){
 
         result = temperature + 273.15;
 
-
     }
 
 
 
+    // Fahrenheit conversions
 
-
-    // Fahrenheit to Celsius
-
-    else if(
-        fromUnit === "fahrenheit" &&
-        toUnit === "celsius"
-    ){
-
+    else if(fromUnit === "fahrenheit" && toUnit === "celsius"){
 
         result = (temperature - 32) * 5/9;
 
+    }
+
+
+    else if(fromUnit === "fahrenheit" && toUnit === "kelvin"){
+
+        result = ((temperature - 32) * 5/9) + 273.15;
 
     }
 
 
 
+    // Kelvin conversions
 
-
-    // Fahrenheit to Kelvin
-
-    else if(
-        fromUnit === "fahrenheit" &&
-        toUnit === "kelvin"
-    ){
-
-
-        result =
-        ((temperature - 32) * 5/9) + 273.15;
-
-
-    }
-
-
-
-
-
-    // Kelvin to Celsius
-
-    else if(
-        fromUnit === "kelvin" &&
-        toUnit === "celsius"
-    ){
-
+    else if(fromUnit === "kelvin" && toUnit === "celsius"){
 
         result = temperature - 273.15;
 
+    }
+
+
+    else if(fromUnit === "kelvin" && toUnit === "fahrenheit"){
+
+        result = ((temperature - 273.15) * 9/5) + 32;
 
     }
 
 
 
-
-
-    // Kelvin to Fahrenheit
-
-    else if(
-        fromUnit === "kelvin" &&
-        toUnit === "fahrenheit"
-    ){
-
-
-        result =
-        ((temperature - 273.15) * 9/5) + 32;
-
-
-    }
-
-
-
-
-
-    /*
-        Showing result on webpage
-
-        innerHTML
-        = changes content inside HTML element
-
-    */
-
+    // Display result with correct unit
 
     document.getElementById("result").innerHTML =
+    result.toFixed(2) + " " + getUnitSymbol(toUnit);
 
-    result.toFixed(2) + " °";
 
+}
+
+
+
+// Function to show unit symbol
+
+function getUnitSymbol(unit){
+
+    if(unit === "celsius"){
+
+        return "°C";
+
+    }
+
+    else if(unit === "fahrenheit"){
+
+        return "°F";
+
+    }
+
+    else if(unit === "kelvin"){
+
+        return "K";
+
+    }
 
 }
